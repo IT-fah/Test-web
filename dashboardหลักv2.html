@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IT Facilities Dept. — แดชบอร์ด</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Prompt:wght@500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#0f1b2d;--ink2:#4a5b70;--ink3:#8493a5;--line:#cdd6e1;--grid:#e6ebf1;--navy:#12294a;--in:#1e3a5f;--out:#0f766e;--pend:#b45309;--neu:#64748b;--hl:#e8eef6;--warn-bg:#fdf1e3}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1520;--card:#152130;--ink:#e6edf5;--ink2:#9db0c4;--ink3:#6c8197;--line:#2a3b4e;--grid:#21303f;--navy:#0a1626;--in:#7aa7dc;--out:#4fb8ab;--pend:#f0a35a;--neu:#8fa3b8;--hl:#1c2d42;--warn-bg:#3a2a14;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.5}
+.num{font-variant-numeric:tabular-nums}
+.topnav{background:var(--navy);position:sticky;top:0;z-index:20;border-bottom:3px solid var(--in)}
+.topnav-in{max-width:1200px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:'Prompt',sans-serif;font-weight:600;color:#fff;font-size:1.02rem;white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto}
+.nav a{padding:7px 14px;border-radius:4px;font-size:.86rem;font-weight:600;color:#c3d1e3;text-decoration:none;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav a.active{background:rgba(255,255,255,.18);color:#fff}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 56px;display:flex;flex-direction:column;gap:18px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--navy);padding-bottom:12px}
+.org{font-size:.82rem;font-weight:600;color:var(--ink2)}
+h1{font-family:'Prompt',sans-serif;font-weight:600;font-size:1.45rem;color:var(--navy)}
+@media (prefers-color-scheme:dark){h1{color:var(--ink)}}
+.stamp{font-size:.82rem;color:var(--ink2)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:.86rem;font-weight:600;padding:8px 16px;border-radius:4px;border:1.5px solid var(--in);background:var(--card);color:var(--in);cursor:pointer}
+.btn:hover{background:var(--hl)}
+.btn.pri{background:var(--in);color:#fff}.btn.pri:hover{opacity:.9}
+@media (prefers-color-scheme:dark){.btn.pri{color:#0d1520}}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible,.nav a:focus-visible,.menu summary:focus-visible,.menu button:focus-visible,.filter select:focus-visible,.filter input:focus-visible{outline:2px solid var(--in);outline-offset:2px}
+.banner{display:none;background:var(--warn-bg);color:var(--pend);border-left:4px solid var(--pend);padding:10px 14px;font-size:.86rem;font-weight:600}
+.banner.show{display:block}
+.filter{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 14px}
+.filter label,.filter .range{display:flex;align-items:center;gap:6px;font-size:.84rem;color:var(--ink2)}
+.filter select,.filter input{font:inherit;font-size:.84rem;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+.plabel{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--ink2)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:4px;padding:14px 18px;min-width:0}
+.kpi:nth-child(1){--c:var(--in)}.kpi:nth-child(2){--c:var(--out)}.kpi:nth-child(3),.kpi:nth-child(4){--c:var(--pend)}
+.kpi .l{font-size:.8rem;font-weight:600;color:var(--ink2)}
+.kpi .v{font-family:'Prompt',sans-serif;font-weight:600;font-size:2rem;line-height:1.25;color:var(--c)}
+.kpi .s{font-size:.78rem;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:4px;padding:16px 18px;min-width:0}
+.panel h2{font-family:'Prompt',sans-serif;font-weight:600;font-size:.95rem}
+.panel .sub{font-size:.78rem;color:var(--ink2);margin-bottom:12px}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}.c12{grid-column:span 12}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--ink2);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.sw-a{background:var(--pend)}.sw-b,.sw-out{background:var(--out)}.sw-in{background:var(--in)}
+.hb{display:flex;flex-direction:column;gap:9px}
+.hb-row{display:grid;grid-template-columns:minmax(80px,38%) 1fr auto;gap:10px;align-items:center;font-size:.84rem}
+.hb-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-track{display:flex;height:16px}
+.hb-seg{height:100%;min-width:0;border-radius:2px}
+.hb-seg+.hb-seg{margin-left:2px}
+.hb-seg.n{background:var(--neu)}.hb-seg.a{background:var(--pend)}.hb-seg.b{background:var(--out)}
+.hb-v{font-weight:600;color:var(--ink2);min-width:2ch;text-align:right}
+.empty{color:var(--ink3);font-size:.86rem;padding:18px 0}
+svg text{font-family:'Sarabun',sans-serif;fill:var(--ink2);font-size:11px}
+.gridline{stroke:var(--grid)}.bar-a{fill:var(--in)}.bar-b{fill:var(--out)}
+.bar-hit{fill:transparent}.bar-hit:hover{fill:var(--in);opacity:.08}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{text-align:left;font-size:.78rem;font-weight:600;color:var(--navy);background:var(--hl);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+@media (prefers-color-scheme:dark){th{color:var(--ink)}}
+td{padding:8px 10px;border-bottom:1px solid var(--grid);font-size:.86rem}
+tr:last-child td{border-bottom:none}
+th.n,td.n{text-align:right}
+tfoot td{font-weight:700;border-top:2px solid var(--line)}
+.tag{display:inline-block;padding:2px 10px;border-radius:3px;font-size:.74rem;font-weight:700;white-space:nowrap}
+.tag.pend{background:var(--warn-bg);color:var(--pend)}.tag.sent{background:var(--hl);color:var(--out)}
+.src{color:var(--ink2);font-size:.8rem;white-space:nowrap}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.78rem;padding:6px 10px;border-radius:4px;display:none;max-width:240px}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;font-weight:600;font-size:.86rem;padding:8px 16px;border-radius:4px;border:1.5px solid var(--in);background:var(--in);color:#fff;user-select:none}
+@media (prefers-color-scheme:dark){.menu summary{color:#0d1520}}
+.menu summary::-webkit-details-marker{display:none}
+.menu .items{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:6px;display:flex;flex-direction:column}
+.menu .items button{font:inherit;font-size:.86rem;text-align:left;padding:9px 12px;border:0;background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+.menu .items button:hover{background:var(--hl)}
+dialog{border:1px solid var(--line);border-radius:6px;padding:22px;background:var(--card);color:var(--ink);width:min(440px,92vw);margin:auto}
+dialog::backdrop{background:rgba(10,22,38,.55)}
+dialog h3{font-family:'Prompt',sans-serif;font-size:1.05rem;color:var(--navy)}
+@media (prefers-color-scheme:dark){dialog h3{color:var(--ink)}}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;cursor:pointer;font-size:.9rem}
+.opt:has(input:checked){border-color:var(--in);background:var(--hl)}
+.opt b{margin-left:auto;font-weight:600;color:var(--ink2)}
+.dlg-act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.dlg-note{font-size:.78rem;color:var(--ink2);margin-bottom:12px}
+.cols-h{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;font-size:.88rem}
+.lnk{font:inherit;font-size:.8rem;background:none;border:0;color:var(--in);cursor:pointer;text-decoration:underline}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:.86rem;max-height:220px;overflow:auto}
+.cols label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+[hidden]{display:none!important}
+.rpt,.sign{display:none}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.c7,.c5,.c6{grid-column:span 12}}
+@media (max-width:520px){main{padding:16px 14px 40px}.topnav-in{padding:0 12px}.plabel{margin-left:0;width:100%}.kpi .v{font-size:1.6rem}}
+@media (prefers-reduced-motion:no-preference){.hb-seg{transition:width .3s ease}}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  :root:root:root{--bg:#fff;--card:#fff;--ink:#0f1b2d;--ink2:#4a5b70;--ink3:#8493a5;--line:#cdd6e1;--grid:#e6ebf1;--navy:#12294a;--in:#1e3a5f;--out:#0f766e;--pend:#b45309;--neu:#64748b;--hl:#e8eef6;--warn-bg:#fdf1e3;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:12.5px}
+  .topnav,.actions,.banner,#tip,.filter label,.filter .range,dialog,.head .stamp,.head h1,.head .org{display:none!important}
+  .rpt{display:block;border-bottom:3px solid #12294a;padding-bottom:8px}
+  .rpt h1{font-size:1.4rem;color:#12294a;display:block!important}
+  .rpt div{font-size:.85rem;color:#4a5b70}
+  .head{border:0;padding:0}
+  .filter{border:0;padding:0;background:none}.plabel{margin-left:0;font-size:.9rem;color:#12294a}
+  main{padding:0;max-width:none;gap:12px}
+  .panel,.kpi{break-inside:avoid}
+  .tbl-wrap{overflow:visible}table{min-width:0}tr{break-inside:avoid}
+  .sign{display:flex;justify-content:space-around;gap:20px;margin-top:24px;break-inside:avoid;text-align:center;font-size:.85rem;color:#4a5b70}
+  .sign div{width:28%;border-top:1px solid #4a5b70;padding-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="topnav"><div class="topnav-in">
+  <div class="brand">IT Facilities Dept.</div>
+  <nav class="nav">
+    <a href="index.html">หน้าแรก</a>
+    <a href="accessories อุปกรณ์เสริม.html">อุปกรณ์เสริม</a>
+    <a href="store เครื่องหน้าร้าน.html">เครื่องหน้าร้าน</a>
+    <a class="active" href="dashboard.html">แดชบอร์ด</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="rpt"><h1>รายงานสรุปการรับ–ส่งอุปกรณ์ · IT Facilities Dept.</h1><div id="rptMeta"></div></div>
+  <div class="head">
+    <div>
+      <div class="org">IT Facilities Dept.</div>
+      <h1>แดชบอร์ดสรุปการรับ–ส่งอุปกรณ์</h1>
+      <div class="stamp" id="stamp">กำลังโหลดข้อมูล...</div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="refreshBtn">โหลดข้อมูลใหม่</button>
+      <details class="menu" id="exportMenu">
+        <summary>ส่งออกรายงาน ▾</summary>
+        <div class="items">
+          <button type="button" id="xlsxBtn">Excel (.xlsx) — เลือกขอบเขต</button>
+          <button type="button" id="pdfBtn">PDF</button>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="banner" id="banner"></div>
+
+  <section class="filter" aria-label="เลือกช่วงเวลา">
+    <label>ช่วงเวลา
+      <select id="periodSel">
+        <option value="30">30 วันล่าสุด</option><option value="90">90 วันล่าสุด</option>
+        <option value="month">เดือนนี้</option><option value="year">ทั้งปี</option>
+        <option value="all">ทั้งหมด</option><option value="custom">กำหนดเอง...</option>
+      </select>
+    </label>
+    <label id="yearWrap" hidden>ปี <select id="yearSel"></select></label>
+    <span class="range" id="customWrap" hidden>
+      <input type="date" id="fromD" aria-label="ตั้งแต่วันที่"/> ถึง <input type="date" id="toD" aria-label="ถึงวันที่"/>
+    </span>
+    <span class="plabel" id="plabel"></span>
+  </section>
+
+  <section class="kpis" aria-label="สรุปตัวเลข">
+    <div class="kpi"><div class="l">รับเข้า (ช่วงที่เลือก)</div><div class="v num" id="k-in">—</div><div class="s" id="k-in-s"></div></div>
+    <div class="kpi"><div class="l">ส่งออก (ช่วงที่เลือก)</div><div class="v num" id="k-out">—</div><div class="s" id="k-out-s"></div></div>
+    <div class="kpi"><div class="l">ค้างส่ง จากที่รับในช่วงนี้</div><div class="v num" id="k-pending">—</div><div class="s" id="k-pending-s"></div></div>
+    <div class="kpi"><div class="l">ค้างส่งสะสมทั้งหมด</div><div class="v num" id="k-backlog">—</div><div class="s" id="k-backlog-s"></div></div>
+  </section>
+
+  <section class="panel" id="yearPanel" hidden>
+    <h2 id="yearTitle">สรุปทั้งปี</h2><div class="sub" id="yearSub"></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>เดือน</th><th class="n">รับเข้า</th><th class="n">เครื่องพนักงาน</th><th class="n">อุปกรณ์เสริม</th><th class="n">เครื่องหน้าร้าน</th><th class="n">ส่งออก</th><th class="n">ค้างส่ง</th></tr></thead>
+      <tbody id="yearBody"></tbody><tfoot id="yearFoot"></tfoot>
+    </table></div>
+  </section>
+
+  <section class="grid">
+    <div class="panel c7">
+      <h2>รับเข้า / ส่งออก รายเดือน</h2><div class="sub" id="monthlySub"></div>
+      <div class="legend"><span><i class="sw-in"></i>รับเข้า</span><span><i class="sw-out"></i>ส่งออก</span></div>
+      <div id="monthly"></div>
+    </div>
+    <div class="panel c5">
+      <h2>สถานะเครื่องพนักงาน</h2><div class="sub">จำนวนเครื่องตามสถานะ</div>
+      <div class="hb" id="empStatus"></div>
+    </div>
+    <div class="panel c6">
+      <h2>แผนกที่มีเครื่องมากที่สุด</h2><div class="sub">เครื่องพนักงาน 8 อันดับแรก</div>
+      <div class="legend"><span><i class="sw-a"></i>ค้างส่ง</span><span><i class="sw-b"></i>ส่งแล้ว</span></div>
+      <div class="hb" id="empDept"></div>
+    </div>
+    <div class="panel c6">
+      <h2>ผู้ดำเนินการ</h2><div class="sub">จำนวนงานที่ดำเนินการ 8 อันดับแรก</div>
+      <div class="legend"><span><i class="sw-a"></i>ค้างส่ง</span><span><i class="sw-b"></i>ส่งแล้ว</span></div>
+      <div class="hb" id="opers"></div>
+    </div>
+    <div class="panel c6">
+      <h2>อุปกรณ์เสริมตามประเภท</h2><div class="sub">จำนวนชิ้น แยกค้างส่ง / ส่งแล้ว</div>
+      <div class="legend"><span><i class="sw-a"></i>ค้างส่ง</span><span><i class="sw-b"></i>ส่งแล้ว</span></div>
+      <div class="hb" id="accType"></div>
+    </div>
+    <div class="panel c6">
+      <h2>เครื่องหน้าร้านตามประเภทการเบิก</h2><div class="sub">ร้านใหม่ · เบิกเพิ่ม · ทดแทน · NPI</div>
+      <div class="legend"><span><i class="sw-a"></i>ค้างส่ง</span><span><i class="sw-b"></i>ส่งแล้ว</span></div>
+      <div class="hb" id="storeWd"></div>
+    </div>
+    <div class="panel c6">
+      <h2>เครื่องหน้าร้านตามประเภทเครื่อง</h2><div class="sub">NB · PC · MACBook ฯลฯ</div>
+      <div class="legend"><span><i class="sw-a"></i>ค้างส่ง</span><span><i class="sw-b"></i>ส่งแล้ว</span></div>
+      <div class="hb" id="storeType"></div>
+    </div>
+    <div class="panel c6">
+      <h2>สรุปตามประเภทงาน</h2><div class="sub">ช่วงเวลาที่เลือก</div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ประเภทงาน</th><th class="n">รับเข้า</th><th class="n">ส่งออก</th><th class="n">ค้างส่ง</th><th class="n">ส่งแล้ว</th></tr></thead>
+        <tbody id="sumBody"></tbody>
+      </table></div>
+    </div>
+    <div class="panel c12">
+      <h2>รายการรับเข้าล่าสุด</h2><div class="sub">10 รายการล่าสุดจากทุกหน้า</div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>วัน-เวลาที่รับ</th><th>หน้า</th><th>รายการ</th><th>ผู้รับเครื่อง</th><th>ผู้ดำเนินการ</th><th>สถานะ</th></tr></thead>
+        <tbody id="recent"></tbody>
+      </table></div>
+    </div>
+  </section>
+  <div class="sign"><div>ผู้จัดทำรายงาน</div><div>ผู้ตรวจสอบ</div><div>ผู้อนุมัติ</div></div>
+</main>
+<div id="tip"></div>
+
+<dialog id="xlDlg">
+  <form method="dialog">
+    <h3>ส่งออกเป็น Excel</h3>
+    <p class="dlg-note">เลือกข้อมูลที่ต้องการ · ช่วงเวลา: <span id="xlPeriod"></span><br>ไฟล์จะมีแผ่น “สรุป” และ “รายเดือน” เสมอ เมื่อเลือกเฉพาะประเภทเดียว จะกรองรายการและเลือกข้อมูลในแผ่นรายการได้</p>
+    <div id="xlOpts"></div>
+    <div id="xlFilt" hidden></div>
+    <div id="xlCols" hidden></div>
+    <div class="dlg-act"><button class="btn" value="cancel" formnovalidate>ยกเลิก</button><button class="btn pri" value="ok" id="xlOk">ดาวน์โหลด</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbwwQjOMhglAY5SAxmlTWxIh0f93Md_-EtA_TdK8OPjYoJHCLLxwtHHMxAsVtYv-sCNZMA/exec';
+const REFRESH_MS = 5 * 60 * 1000;
+const SOURCES = [
+  { key:'emp',   name:'เครื่องพนักงาน', url: API_URL },
+  { key:'acc',   name:'อุปกรณ์เสริม',   url: API_URL + '?sheet=accessories' },
+  { key:'store', name:'เครื่องหน้าร้าน', url: API_URL + '?sheet=store' }
+];
+const MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const DAY = 86400000;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n.toLocaleString('en-US');
+const toTime = v => v ? new Date(v).getTime() : NaN;
+const fmtDate = v => { const t = toTime(v); if (isNaN(t)) return '—'; const d = new Date(t); return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear(); };
+// วันที่ + เวลา (แสดงเวลาเมื่อข้อมูลมีเวลาอยู่)
+const fmtDT = v => { const t = toTime(v); if (isNaN(t)) return ''; const d = new Date(t); return fmtDate(v) + (/[T ]\d{1,2}:\d{2}/.test(String(v)) ? ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' น.' : ''); };
+const srcName = k => SOURCES.find(s => s.key === k).name;
+
+function normalize(key, r) {
+  const base = { src:key, raw:r, date:r.date || '', sentDate:r.sentDate || '', receiver:r.receiver || '', operator:(r.operator && r.operator !== '—') ? r.operator : '' };
+  if (key === 'emp') return { ...base, label:(r.idName || '—') + (r.machine ? ' · ' + r.machine : ''), status:r.status || '', dept:r.dept || '', type:r.type || '' };
+  if (key === 'acc') return { ...base, label:(r.type || '—') + (r.serial ? ' · ' + r.serial : ''), status:r.status || '', type:r.type || '' };
+  return { ...base, label:'ร้าน ' + (r.shopId || '—') + (r.type ? ' · ' + r.type : ''), status:r.status || '', type:r.type || '', wd:r.withdrawType || '' };
+}
+
+function sampleRows(key) {
+  const now = Date.now(), out = []; let seed = key.length * 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const n = key === 'emp' ? 46 : key === 'acc' ? 28 : 34;
+  for (let i = 0; i < n; i++) {
+    const d = new Date(now - Math.floor(rnd() * 170) * DAY - Math.floor(rnd() * 9 + 8) * 3600000);
+    const sent = rnd() < 0.45 ? new Date(d.getTime() + Math.floor(rnd() * 12 + 1) * DAY) : null;
+    const sd = sent && sent.getTime() <= now ? sent.toISOString() : '';
+    const row = { date:d.toISOString(), sentDate:sd, receiver:['สมชาย','สมหญิง','วิชัย','นภา'][i % 4], operator:['มานะ','ปิติ'][i % 2], sender:sd ? 'มานะ' : '' };
+    if (key === 'emp') Object.assign(row, { idName:'E' + (1000+i) + ' / พนักงาน ' + (i+1), machine:'NB-' + (200+i), dept:['Operation Banana','Finance','Account','Service Center','Marketing Communication Banana','IT Facilities','Human Resources Management','TFF-Marketing','Retail Buyer'][i % 9], type:['NB','PC','MACBook','IMAC'][i % 4], status:sd ? 'ส่งเครื่องแล้ว' : ['พร้อมใช้งาน','ขาดเมล์+WiFi','อยู่ระหว่างรอดำเนินการ'][i % 3] });
+    if (key === 'acc') Object.assign(row, { type:['DVR 8CH 4T','DVR 16CH 6T','Access Point(TP)','Access Point(OMD)','Box VPN','Router SIM','Harddisk'][i % 7], serial:'SN-' + (5000+i), status:sd ? 'ดำเนินการเสร็จแล้ว' : 'กำลังรอดำเนินการ' });
+    if (key === 'store') Object.assign(row, { shopId:'S' + (300+i), withdrawType:['ร้านใหม่','เบิกเพิ่ม','ทดแทน','NPI 2026'][i % 4], type:['NB','PC','PC all in one','COM SET','MACBook'][i % 5], status:sd ? 'ส่งเครื่องแล้ว' : 'อยู่ระหว่างรอดำเนินการ' });
+    out.push(row);
+  }
+  return out;
+}
+
+let records = [], isSample = false;
+async function loadAll() {
+  const btn = $('refreshBtn'); btn.disabled = true;
+  $('stamp').textContent = 'กำลังโหลดข้อมูล...';
+  const results = await Promise.allSettled(SOURCES.map(async s => {
+    const json = await (await fetch(s.url)).json();
+    if (json.status !== 'ok') throw new Error(json.message || 'error');
+    return json.data.filter(r => r.deleted !== true).map(r => normalize(s.key, r));
+  }));
+  const failed = []; records = [];
+  results.forEach((r, i) => r.status === 'fulfilled' ? records.push(...r.value) : failed.push(SOURCES[i].name));
+  isSample = failed.length === SOURCES.length;
+  if (isSample) SOURCES.forEach(s => records.push(...sampleRows(s.key).map(r => normalize(s.key, r))));
+  const b = $('banner');
+  if (isSample) { b.textContent = 'โหลดข้อมูลจริงไม่ได้ จึงแสดงข้อมูลตัวอย่าง (ตรวจสอบการเชื่อมต่อหรือเปิดหน้านี้จากโฮสต์เดียวกับหน้าอื่น)'; b.classList.add('show'); }
+  else if (failed.length) { b.textContent = 'โหลดข้อมูลบางส่วนไม่สำเร็จ: ' + failed.join(', '); b.classList.add('show'); }
+  else b.classList.remove('show');
+  render();
+  const t = new Date();
+  $('stamp').textContent = (isSample ? 'ข้อมูลตัวอย่าง · ' : 'อัปเดตล่าสุด ') + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ' น. · ' + fmt(records.length) + ' รายการ';
+  btn.disabled = false;
+}
+
+// ── ช่วงเวลา ──
+const isSent = r => !!r.sentDate;
+const STORE_KEY = 'itf-dashboard-period';
+let period = { mode:'30', year:new Date().getFullYear(), from:'', to:'' };
+try { const sv = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); if (sv && sv.mode) period = { ...period, ...sv }; } catch (e) {}
+let range = { all:true, start:-Infinity, end:Infinity, label:'' };
+const dayStart = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+const toInput = ms => { const d = new Date(ms); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); };
+const parseInput = v => { if (!v) return NaN; const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
+const span = (a, b) => fmtDate(a) + ' – ' + fmtDate(b);
+
+function getRange() {
+  const now = new Date(), today = dayStart(now), endToday = today + DAY - 1;
+  switch (period.mode) {
+    case '30': { const st = today - 29 * DAY; return { all:false, start:st, end:endToday, label:'30 วันล่าสุด (' + span(st, endToday) + ')' }; }
+    case '90': { const st = today - 89 * DAY; return { all:false, start:st, end:endToday, label:'90 วันล่าสุด (' + span(st, endToday) + ')' }; }
+    case 'month': { const st = new Date(now.getFullYear(), now.getMonth(), 1).getTime(), en = new Date(now.getFullYear(), now.getMonth() + 1, 1).getTime() - 1; return { all:false, start:st, end:en, label:'เดือนนี้ (' + MONTHS[now.getMonth()] + ' ' + now.getFullYear() + ')' }; }
+    case 'year': return { all:false, start:new Date(period.year, 0, 1).getTime(), end:new Date(period.year + 1, 0, 1).getTime() - 1, label:'ทั้งปี ' + period.year };
+    case 'custom': {
+      let st = parseInput(period.from), en = parseInput(period.to);
+      if (isNaN(st) && isNaN(en)) return { all:true, start:-Infinity, end:Infinity, label:'ข้อมูลทั้งหมด (ยังไม่ได้เลือกวันที่)' };
+      if (isNaN(st)) st = -Infinity; if (isNaN(en)) en = Infinity; else en += DAY - 1;
+      if (st > en) [st, en] = [en - DAY + 1, st + DAY - 1];
+      return { all:false, start:st, end:en, label:(isFinite(st) ? fmtDate(st) : 'เริ่มต้น') + ' – ' + (isFinite(en) ? fmtDate(en) : 'ปัจจุบัน') };
+    }
+    default: return { all:true, start:-Infinity, end:Infinity, label:'ข้อมูลทั้งหมด' };
+  }
+}
+const inRange = t => range.all ? true : (!isNaN(t) && t >= range.start && t <= range.end);
+const periodRecords = () => records.filter(r => inRange(toTime(r.date)));
+const stampName = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); };
+const fileTag = () => period.mode === 'year' ? String(period.year) : stampName();
+const saveP = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(period)); } catch (e) {} };
+
+function fillYears() {
+  const ys = new Set([new Date().getFullYear(), period.year]);
+  records.forEach(r => { const t = toTime(r.date); if (!isNaN(t)) ys.add(new Date(t).getFullYear()); });
+  const sel = $('yearSel'), html = [...ys].sort((a, b) => b - a).map(y => `<option value="${y}">${y}</option>`).join('');
+  if (sel.dataset.sig !== html) { sel.innerHTML = html; sel.dataset.sig = html; }
+  sel.value = String(period.year);
+}
+function applyUI() {
+  $('periodSel').value = period.mode;
+  $('yearWrap').hidden = period.mode !== 'year';
+  $('customWrap').hidden = period.mode !== 'custom';
+  $('fromD').value = period.from || ''; $('toD').value = period.to || '';
+}
+
+// ── แสดงผล ──
+function render() {
+  range = getRange(); fillYears(); applyUI();
+  $('plabel').textContent = 'ช่วงเวลา: ' + range.label;
+  $('rptMeta').textContent = 'ช่วงเวลา: ' + range.label + ' · พิมพ์เมื่อ ' + fmtDT(new Date().toISOString()) + (isSample ? ' · (ข้อมูลตัวอย่าง)' : '');
+  const inP = periodRecords();
+  const outP = records.filter(r => r.sentDate && inRange(toTime(r.sentDate)));
+  const pendP = inP.filter(r => !isSent(r));
+  const backlog = records.filter(r => !isSent(r));
+  const by = (l, k) => l.filter(r => r.src === k).length;
+  const sub = l => SOURCES.map(s => s.name.replace('เครื่อง','') + ' ' + by(l, s.key)).join(' · ');
+  $('k-in').textContent = fmt(inP.length);        $('k-in-s').textContent = sub(inP);
+  $('k-out').textContent = fmt(outP.length);      $('k-out-s').textContent = sub(outP);
+  $('k-pending').textContent = fmt(pendP.length); $('k-pending-s').textContent = sub(pendP);
+  $('k-backlog').textContent = fmt(backlog.length); $('k-backlog-s').textContent = 'ทุกช่วงเวลา ณ ตอนนี้';
+  renderMonthly(); renderYear();
+
+  const emp = inP.filter(r => r.src === 'emp'), store = inP.filter(r => r.src === 'store');
+  hbar('empStatus', countBy(emp, r => r.status || 'ไม่ระบุ').map(([k, v]) => ({ label:k, parts:[v] })), ['n']);
+  hbar('empDept', splitBy(emp, r => r.dept || 'ไม่ระบุ').slice(0, 8), ['a','b']);
+  hbar('opers', splitBy(inP, r => r.operator || 'ไม่ระบุ').slice(0, 8), ['a','b']);
+  hbar('accType', splitBy(inP.filter(r => r.src === 'acc'), r => r.type || 'ไม่ระบุ'), ['a','b']);
+  hbar('storeWd', splitBy(store, r => (r.wd || 'ไม่ระบุ').replace(/^NPI.*/, 'NPI')), ['a','b']);
+  hbar('storeType', splitBy(store, r => r.type || 'ไม่ระบุ'), ['a','b']);
+
+  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+  $('sumBody').innerHTML = SOURCES.map(s => { const i = by(inP, s.key), p = by(pendP, s.key); return `<tr><td>${s.name}</td><td class="n num">${i}</td><td class="n num">${by(outP, s.key)}</td><td class="n num">${p}</td><td class="n num">${pct(i - p, i)}</td></tr>`; }).join('')
+    + `<tr style="font-weight:700"><td>รวม</td><td class="n num">${inP.length}</td><td class="n num">${outP.length}</td><td class="n num">${pendP.length}</td><td class="n num">${pct(inP.length - pendP.length, inP.length)}</td></tr>`;
+
+  const rec = inP.filter(r => !isNaN(toTime(r.date))).sort((a, b) => toTime(b.date) - toTime(a.date)).slice(0, 10);
+  $('recent').innerHTML = rec.length ? rec.map(r => `<tr>
+    <td class="num">${fmtDT(r.date)}</td><td class="src">${esc(srcName(r.src))}</td><td>${esc(r.label)}</td>
+    <td>${esc(r.receiver) || '—'}</td><td>${esc(r.operator) || '—'}</td>
+    <td>${isSent(r) ? `<span class="tag sent">ส่งแล้ว ${fmtDT(r.sentDate)}</span>` : '<span class="tag pend">ค้างส่ง</span>'}</td></tr>`).join('')
+    : '<tr><td colspan="6" class="empty">ไม่มีรายการในช่วงเวลานี้</td></tr>';
+}
+
+function monthlyTable(year, keys) {
+  const rows = MONTHS.map((_, m) => ({ m, src:{ emp:0, acc:0, store:0 }, inn:0, out:0, pend:0 }));
+  (keys ? records.filter(r => keys.includes(r.src) && xf(r)) : records).forEach(r => {
+    const t = toTime(r.date);
+    if (!isNaN(t)) { const d = new Date(t); if (d.getFullYear() === year) { const x = rows[d.getMonth()]; x.src[r.src]++; x.inn++; if (!isSent(r)) x.pend++; } }
+    const t2 = toTime(r.sentDate);
+    if (!isNaN(t2)) { const d2 = new Date(t2); if (d2.getFullYear() === year) rows[d2.getMonth()].out++; }
+  });
+  return rows;
+}
+
+function renderYear() {
+  const panel = $('yearPanel'); panel.hidden = period.mode !== 'year';
+  if (panel.hidden) return;
+  const rows = monthlyTable(period.year);
+  const tot = rows.reduce((a, x) => ({ inn:a.inn + x.inn, out:a.out + x.out, pend:a.pend + x.pend, emp:a.emp + x.src.emp, acc:a.acc + x.src.acc, store:a.store + x.src.store }), { inn:0, out:0, pend:0, emp:0, acc:0, store:0 });
+  const peak = rows.reduce((a, x) => x.inn > a.inn ? x : a, rows[0]);
+  $('yearTitle').textContent = 'สรุปทั้งปี ' + period.year;
+  $('yearSub').textContent = 'รับเข้า ' + fmt(tot.inn) + ' · ส่งออก ' + fmt(tot.out) + ' · ค้างส่ง ' + fmt(tot.pend) + (tot.inn ? ' · เดือนที่รับเข้ามากที่สุด ' + MONTHS[peak.m] + ' (' + peak.inn + ')' : '');
+  const tr = (n, x) => `<tr><td>${n}</td><td class="n num">${x.inn}</td><td class="n num">${x.src ? x.src.emp : x.emp}</td><td class="n num">${x.src ? x.src.acc : x.acc}</td><td class="n num">${x.src ? x.src.store : x.store}</td><td class="n num">${x.out}</td><td class="n num">${x.pend}</td></tr>`;
+  $('yearBody').innerHTML = rows.map(x => tr(MONTHS[x.m], x)).join('');
+  $('yearFoot').innerHTML = tr('รวมทั้งปี', tot);
+}
+
+const countBy = (l, fn) => [...l.reduce((m, r) => { const k = fn(r); return m.set(k, (m.get(k) || 0) + 1); }, new Map())].sort((a, b) => b[1] - a[1]);
+function splitBy(l, fn) {
+  const m = new Map();
+  l.forEach(r => { const k = fn(r); if (!m.has(k)) m.set(k, [0, 0]); m.get(k)[isSent(r) ? 1 : 0]++; });
+  return [...m].map(([label, parts]) => ({ label, parts })).sort((a, b) => (b.parts[0] + b.parts[1]) - (a.parts[0] + a.parts[1]));
+}
+function hbar(id, rows, cls) {
+  const el = $(id);
+  if (!rows.length) { el.innerHTML = '<div class="empty">ยังไม่มีข้อมูล</div>'; return; }
+  const sum = r => r.parts.reduce((a, b) => a + b, 0), max = Math.max(...rows.map(sum), 1), names = ['ค้างส่ง', 'ส่งแล้ว'];
+  el.innerHTML = rows.map(r => `<div class="hb-row"><div class="hb-l" title="${esc(r.label)}">${esc(r.label)}</div><div class="hb-track">${
+    r.parts.map((v, i) => v ? `<div class="hb-seg ${cls[i]}" style="width:${(v / max * 100).toFixed(2)}%" data-tip="${esc(r.label)} · ${cls.length > 1 ? names[i] + ' ' : ''}${v}"></div>` : '').join('')
+  }</div><div class="hb-v num">${sum(r)}</div></div>`).join('');
+}
+
+function renderMonthly() {
+  const months = []; let note = '';
+  if (period.mode === 'year') { for (let m = 0; m < 12; m++) months.push({ y:period.year, m, a:0, b:0 }); note = 'ทั้งปี ' + period.year; }
+  else {
+    const endT = range.all ? Date.now() : Math.min(range.end, Date.now());
+    let startT = range.start;
+    if (!isFinite(startT)) { const ts = records.map(r => toTime(r.date)).filter(t => !isNaN(t)); startT = ts.length ? Math.min(...ts) : endT; }
+    const e = new Date(endT), st = new Date(startT), endIdx = e.getFullYear() * 12 + e.getMonth(), stIdx = st.getFullYear() * 12 + st.getMonth(), n = endIdx - stIdx + 1;
+    let from = stIdx;
+    if (n < 6) from = endIdx - 5; else if (n > 12) { from = endIdx - 11; note = ' · แสดง 12 เดือนสุดท้ายของช่วง'; }
+    for (let i = from; i <= endIdx; i++) months.push({ y:Math.floor(i / 12), m:i % 12, a:0, b:0 });
+    note = 'เดือนนอกช่วงที่เลือกแสดงจาง' + note;
+  }
+  $('monthlySub').textContent = 'รวมทั้ง 3 หน้า · ' + note;
+  const slot = v => { const t = toTime(v); if (isNaN(t)) return null; const d = new Date(t); return months.find(x => x.y === d.getFullYear() && x.m === d.getMonth()) || null; };
+  records.forEach(r => { const a = slot(r.date); if (a) a.a++; if (r.sentDate) { const b = slot(r.sentDate); if (b) b.b++; } });
+  const inPM = m => range.all || (new Date(m.y, m.m + 1, 1).getTime() > range.start && new Date(m.y, m.m, 1).getTime() <= range.end);
+  const W = 600, H = 250, L = 34, R = 8, T = 10, B = 28;
+  const rawMax = Math.max(...months.flatMap(m => [m.a, m.b]), 1);
+  const step = rawMax <= 5 ? 1 : rawMax <= 10 ? 2 : rawMax <= 25 ? 5 : rawMax <= 50 ? 10 : rawMax <= 100 ? 20 : 50;
+  const max = Math.ceil(rawMax / step) * step, y = v => T + (H - T - B) * (1 - v / max), bw = (W - L - R) / months.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="กราฟแท่งรับเข้าและส่งออกรายเดือน">`;
+  for (let v = 0; v <= max; v += step) s += `<line class="gridline" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  months.forEach((m, i) => {
+    const x0 = L + i * bw, w = Math.min(26, bw * 0.3), cx = x0 + bw / 2, op = inPM(m) ? 1 : 0.3;
+    const label = MONTHS[m.m] + (m.m === 0 ? ' ' + String(m.y).slice(2) : '');
+    const bar = (v, x, c) => v ? `<path class="${c}" opacity="${op}" d="M${x} ${y(0)} V${y(v)+3} Q${x} ${y(v)} ${x+3} ${y(v)} H${x+w-3} Q${x+w} ${y(v)} ${x+w} ${y(v)+3} V${y(0)} Z"/>` : '';
+    s += bar(m.a, cx - w - 1, 'bar-a') + bar(m.b, cx + 1, 'bar-b') + `<text x="${cx}" y="${H-8}" text-anchor="middle">${label}</text>`
+       + `<rect class="bar-hit" x="${x0+2}" y="${T}" width="${bw-4}" height="${H-T-B}" data-tip="${label} ${m.y} · รับเข้า ${m.a} · ส่งออก ${m.b}"/>`;
+  });
+  $('monthly').innerHTML = s + '</svg>';
+}
+
+const tip = $('tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tip.style.display = 'none'; return; }
+  tip.textContent = t.dataset.tip; tip.style.display = 'block';
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 16) + 'px';
+});
+document.addEventListener('scroll', () => { tip.style.display = 'none'; }, true);
+
+// ── ส่งออก Excel ──
+const COLS = {
+  emp:   [['date','วัน-เวลาที่รับเครื่อง'],['sentDate','วัน-เวลาที่ส่งเครื่อง'],['idName','รหัส/ชื่อพนักงาน'],['machine','เครื่อง'],['dept','แผนก'],['type','ประเภท'],['status','สถานะ'],['cabinet','ตู้'],['receiver','ผู้รับเครื่อง'],['operator','ผู้ดำเนินการ'],['sender','ผู้ส่งเครื่อง'],['note','หมายเหตุ']],
+  acc:   [['date','วัน-เวลาที่รับเครื่อง'],['sentDate','วัน-เวลาที่ส่งเครื่อง'],['type','ประเภท'],['condition','สภาพ'],['capacity','ความจุ'],['serial','Serial'],['status','สถานะ'],['receiver','ผู้รับเครื่อง'],['operator','ผู้ดำเนินการ'],['sender','ผู้ส่งเครื่อง']],
+  store: [['date','วัน-เวลาที่รับเครื่อง'],['sentDate','วัน-เวลาที่ส่งเครื่อง'],['shopId','รหัสร้าน'],['withdrawType','ประเภทการเบิก'],['type','ประเภทเครื่อง'],['model','รุ่น'],['status','สถานะ'],['receiver','ผู้รับเครื่อง'],['operator','ผู้ดำเนินการ'],['sender','ผู้ส่งเครื่อง'],['note','หมายเหตุ']]
+};
+const DATE_KEYS = ['date', 'sentDate'];
+const daysTaken = r => { const a = toTime(r.date), b = toTime(r.sentDate); return isNaN(a) || isNaN(b) ? null : Math.max(0, Math.round((b - a) / DAY)); };
+const avgDays = l => { const d = l.map(daysTaken).filter(x => x !== null); return d.length ? +(d.reduce((a, b) => a + b, 0) / d.length).toFixed(1) : '—'; };
+const tally = (l, fn) => [...l.reduce((m, r) => { const k = fn(r) || 'ไม่ระบุ', a = m.get(k) || [0, 0]; a[isSent(r) ? 1 : 0]++; return m.set(k, a); }, new Map())].map(([k, [p, s]]) => [k, p + s, s, p]).sort((a, b) => b[1] - a[1]);
+
+const colsOf = key => [...COLS[key], ['_st','สถานะการส่ง'], ['_days','ใช้เวลารับ→ส่ง (วัน)']];
+// ตัวกรองแถวตามประเภทข้อมูล: เครื่องพนักงาน=แผนก · อุปกรณ์เสริม=ประเภท · เครื่องหน้าร้าน=ประเภทการเบิก
+const FILT = { emp:['แผนก', r => r.dept || 'ไม่ระบุ'], acc:['ประเภท', r => r.type || 'ไม่ระบุ'], store:['ประเภทการเบิก', r => r.wd || 'ไม่ระบุ'] };
+let xf = () => true;
+const updOk = () => { const none = id => !$(id).hidden && !$(id).querySelector('input:checked'); $('xlOk').disabled = none('xlFilt') || none('xlCols'); };
+function renderFilt(scope) {
+  const box = $('xlFilt');
+  if (scope === 'all') { box.hidden = true; box.innerHTML = ''; return; }
+  const [title, fn] = FILT[scope];
+  box.hidden = false;
+  box.innerHTML = `<div class="cols-h"><b>เลือก${title}</b><button type="button" class="lnk" id="fltAll">เลือกทั้งหมด / ล้าง</button></div><div class="cols">`
+    + countBy(periodRecords().filter(r => r.src === scope), fn).map(([k, n]) => `<label><input type="checkbox" name="flt" value="${esc(k)}" checked/> ${esc(k)} <span class="src">(${n})</span></label>`).join('') + '</div>';
+  $('fltAll').onclick = () => { const cs = box.querySelectorAll('input[name=flt]'), on = [...cs].some(c => !c.checked); cs.forEach(c => c.checked = on); updOk(); };
+}
+function sheetRows(key, sel) {
+  const cols = colsOf(key).filter(([k]) => !sel || sel.includes(k));
+  return periodRecords().filter(r => r.src === key && xf(r)).sort((a, b) => toTime(a.date) - toTime(b.date)).map((r, i) => {
+    const o = { 'ลำดับ': i + 1 };
+    cols.forEach(([k, h]) => { o[h] = k === '_st' ? (isSent(r) ? 'ส่งแล้ว' : 'ค้างส่ง') : k === '_days' ? (daysTaken(r) ?? '') : DATE_KEYS.includes(k) ? fmtDT(r.raw[k]) : (r.raw[k] ?? ''); });
+    return o;
+  });
+}
+
+function renderCols(scope) {
+  const box = $('xlCols');
+  renderFilt(scope);
+  if (scope === 'all') { box.hidden = true; box.innerHTML = ''; updOk(); return; }
+  box.hidden = false;
+  box.innerHTML = '<div class="cols-h"><b>เลือกข้อมูลที่ต้องการ</b><button type="button" class="lnk" id="colsAll">เลือกทั้งหมด / ล้าง</button></div><div class="cols">'
+    + colsOf(scope).map(([k, h]) => `<label><input type="checkbox" name="col" value="${k}" checked/> ${h}</label>`).join('') + '</div>';
+  $('colsAll').onclick = () => { const cs = box.querySelectorAll('input[name=col]'), on = [...cs].some(c => !c.checked); cs.forEach(c => c.checked = on); updOk(); };
+  updOk();
+}
+
+function summaryRows(keys, scopeName) {
+  const inL = periodRecords().filter(r => keys.includes(r.src) && xf(r));
+  const rows = [['รายงานสรุปการรับ–ส่งอุปกรณ์ · IT Facilities Dept.'], ['วันที่ส่งออก', fmtDT(new Date().toISOString())], ['ช่วงเวลา', range.label], ['ขอบเขตข้อมูล', scopeName]];
+  if (isSample) rows.push(['หมายเหตุ', 'ข้อมูลตัวอย่าง (ยังไม่ได้เชื่อมต่อข้อมูลจริง)']);
+  rows.push([], ['1. สรุปภาพรวม'], ['หน้า', 'รับเข้า', 'ส่งออก', 'ค้างส่ง (จากที่รับ)', 'ส่งแล้ว (%)', 'เวลาเฉลี่ยรับ→ส่ง (วัน)']);
+  let ti = 0, to = 0, tp = 0;
+  keys.forEach(k => {
+    const l = inL.filter(r => r.src === k), o = records.filter(r => r.src === k && xf(r) && r.sentDate && inRange(toTime(r.sentDate))).length, p = l.filter(r => !isSent(r)).length;
+    ti += l.length; to += o; tp += p;
+    rows.push([srcName(k), l.length, o, p, l.length ? Math.round((l.length - p) / l.length * 100) + '%' : '—', avgDays(l)]);
+  });
+  rows.push(['รวม', ti, to, tp, ti ? Math.round((ti - tp) / ti * 100) + '%' : '—', avgDays(inL)]);
+  rows.push(['ค้างส่งสะสมทั้งหมด (ทุกช่วงเวลา ณ ตอนนี้)', records.filter(r => keys.includes(r.src) && xf(r) && !isSent(r)).length]);
+  [['2. สรุปตามสถานะ', 'สถานะ', r => r.status], ['3. สรุปตามผู้ดำเนินการ', 'ผู้ดำเนินการ', r => r.operator], ['4. สรุปตามผู้รับเครื่อง', 'ผู้รับเครื่อง', r => r.receiver]].forEach(([t, h, fn]) => {
+    rows.push([], [t], [h, 'ทั้งหมด', 'ส่งแล้ว', 'ค้างส่ง']); tally(inL, fn).forEach(x => rows.push(x));
+  });
+  return rows;
+}
+
+function openXlsxDialog() {
+  const all = periodRecords(), opts = [['all', 'ทั้งหมด (3 หน้า)', all.length], ...SOURCES.map(s => [s.key, s.name, all.filter(r => r.src === s.key).length])];
+  $('xlPeriod').textContent = range.label;
+  $('xlOpts').innerHTML = opts.map(([v, n, c], i) => `<label class="opt"><input type="radio" name="scope" value="${v}" ${i ? '' : 'checked'}/> ${n}<b class="num">${c} รายการ</b></label>`).join('');
+  $('xlDlg').returnValue = ''; renderCols('all'); $('xlDlg').showModal();
+}
+
+function exportXlsx(scope, cols, vals) {
+  if (!records.length) return;
+  if (typeof XLSX === 'undefined') { exportCsvFallback(); return; }
+  const keys = scope === 'all' ? SOURCES.map(s => s.key) : [scope], scopeName = scope === 'all' ? 'ทั้งหมด (เครื่องพนักงาน · อุปกรณ์เสริม · เครื่องหน้าร้าน)' : srcName(scope) + (vals ? ' · ' + FILT[scope][0] + ': ' + vals.join(', ') : '');
+  xf = vals ? r => r.src !== scope || vals.includes(FILT[scope][1](r)) : () => true;
+  const wb = XLSX.utils.book_new();
+  const sum = XLSX.utils.aoa_to_sheet(summaryRows(keys, scopeName));
+  sum['!cols'] = [{ wch: 36 }, { wch: 14 }, { wch: 12 }, { wch: 20 }, { wch: 14 }, { wch: 22 }];
+  XLSX.utils.book_append_sheet(wb, sum, 'สรุป');
+  const year = period.mode === 'year' ? period.year : new Date().getFullYear();
+  const mrows = [['เดือน ' + year, 'รับเข้า', 'เครื่องพนักงาน', 'อุปกรณ์เสริม', 'เครื่องหน้าร้าน', 'ส่งออก', 'ค้างส่ง']];
+  const t = monthlyTable(year, keys);
+  t.forEach(x => mrows.push([MONTHS[x.m], x.inn, x.src.emp, x.src.acc, x.src.store, x.out, x.pend]));
+  const sm = f => t.reduce((a, x) => a + f(x), 0);
+  mrows.push(['รวมทั้งปี', sm(x => x.inn), sm(x => x.src.emp), sm(x => x.src.acc), sm(x => x.src.store), sm(x => x.out), sm(x => x.pend)]);
+  const wsm = XLSX.utils.aoa_to_sheet(mrows); wsm['!cols'] = [{ wch: 16 }, ...Array(6).fill({ wch: 16 })];
+  XLSX.utils.book_append_sheet(wb, wsm, 'รายเดือน ' + year);
+  keys.forEach(k => {
+    const rows = sheetRows(k, cols), ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ 'ผลลัพธ์': 'ไม่มีรายการในช่วงเวลานี้' }]);
+    ws['!cols'] = Object.keys(rows[0] || { x: 1 }).map(h => ({ wch: Math.max(12, h.length + 6) }));
+    if (rows.length) ws['!autofilter'] = { ref: ws['!ref'] };
+    XLSX.utils.book_append_sheet(wb, ws, srcName(k));
+  });
+  xf = () => true;
+  XLSX.writeFile(wb, 'IT-Facilities_' + scope + '_' + fileTag() + (isSample ? '_ตัวอย่าง' : '') + '.xlsx');
+}
+
+function exportCsvFallback() {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [['หน้า','วัน-เวลาที่รับ','วัน-เวลาที่ส่ง','รายการ','สถานะ','ผู้รับเครื่อง','ผู้ดำเนินการ'].map(q).join(',')];
+  periodRecords().forEach(r => lines.push([srcName(r.src), fmtDT(r.date), fmtDT(r.sentDate), r.label, r.status, r.receiver, r.operator].map(q).join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' })); a.download = 'IT-Facilities_' + fileTag() + '.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// ── ส่งออก PDF: พิมพ์แบบสีเต็ม (ในหน้าต่างพิมพ์ให้ติ๊ก "กราฟิกพื้นหลัง" และเลือก "บันทึกเป็น PDF") ──
+function exportPdf() {
+  const prev = document.title; document.title = 'IT-Facilities_' + fileTag();
+  const restore = () => { document.title = prev; removeEventListener('afterprint', restore); };
+  addEventListener('afterprint', restore); print();
+}
+
+$('periodSel').addEventListener('change', e => {
+  if (e.target.value === 'custom' && !period.from && !period.to) { const t = dayStart(new Date()); period.from = toInput(t - 29 * DAY); period.to = toInput(t); }
+  period.mode = e.target.value; saveP(); render();
+});
+$('yearSel').addEventListener('change', e => { period.year = parseInt(e.target.value, 10); saveP(); render(); });
+$('fromD').addEventListener('change', e => { period.from = e.target.value; saveP(); render(); });
+$('toD').addEventListener('change', e => { period.to = e.target.value; saveP(); render(); });
+document.addEventListener('click', e => { const m = $('exportMenu'); if (m.open && (!m.contains(e.target) || e.target.closest('.items button'))) m.open = false; });
+$('xlsxBtn').addEventListener('click', openXlsxDialog);
+$('xlOpts').addEventListener('change', e => renderCols(e.target.value));
+$('xlCols').addEventListener('change', updOk);
+$('xlFilt').addEventListener('change', updOk);
+$('xlDlg').addEventListener('close', () => {
+  const d = $('xlDlg');
+  if (d.returnValue !== 'ok') return;
+  const sc = (d.querySelector('input[name=scope]:checked') || {}).value || 'all';
+  const fl = [...d.querySelectorAll('input[name=flt]')], on = fl.filter(c => c.checked).map(c => c.value);
+  exportXlsx(sc, sc === 'all' ? null : [...d.querySelectorAll('input[name=col]:checked')].map(c => c.value), sc === 'all' || on.length === fl.length ? null : on);
+});
+$('pdfBtn').addEventListener('click', exportPdf);
+$('refreshBtn').addEventListener('click', loadAll);
+applyUI(); loadAll(); setInterval(loadAll, REFRESH_MS);
+</script>
+</body>
+</html> 
