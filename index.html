@@ -17,6 +17,7 @@
       --green-light:#43a047;
       --orange:     #e65100;
       --red:        #c62828;
+      --slate:      #37474f;
       --gray-bg:    #f5f7fa;
       --gray-card:  #ffffff;
       --gray-border:#dde3ec;
@@ -182,6 +183,25 @@
     td { padding: 14px 16px; font-size: 0.88rem; vertical-align: middle; }
     .td-no { color: var(--gray-text); font-weight: 700; width: 48px; }
 
+    /* ── แถวที่ส่งเครื่องแล้ว = สีเข้ม ── */
+    tbody tr.row-sent,
+    tbody tr.row-sent:nth-child(even) { background: #e3e8ec; border-bottom-color: #cfd8dc; }
+    tbody tr.row-sent td,
+    tbody tr.row-sent td.sorted-col { background: #e3e8ec; color: #37474f; }
+    tbody tr.row-sent:hover td,
+    tbody tr.row-sent:hover td.sorted-col { background: #d5dce1; }
+    tbody tr.row-sent .td-no { color: #78909c; }
+    tbody tr.row-sent .d1 { color: #37474f; }
+    tbody tr.row-sent .d2,
+    tbody tr.row-sent .p-id { color: #607d8b; }
+    tbody tr.row-sent .p-name { color: #37474f; }
+    tbody tr.row-sent .loc-op { color: #37474f; }
+    tbody tr.row-sent .loc-op.muted,
+    tbody tr.row-sent .muted { color: #78909c; }
+    tbody tr.row-sent .loc-sent { color: var(--green); }
+    tbody tr.row-sent .tag-dept { background: #cfd8dc; color: #37474f; }
+    tbody tr.row-sent .tag-type { background: #78909c; color: #fff; }
+
     .empty-state { text-align: center; padding: 64px 20px; color: var(--gray-text); }
     .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 12px; opacity: .5; }
     .empty-state p { font-size: 0.9rem; }
@@ -223,6 +243,20 @@
     .rc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
     .rc-more { font-size: .82rem; font-weight: 700; color: var(--blue-light); }
 
+    /* การ์ด (มือถือ) ที่ส่งเครื่องแล้ว = สีเข้ม */
+    .rec-card.sent { background: #e3e8ec; border-color: #cfd8dc; }
+    .rec-card.sent:hover { border-color: #90a4ae; }
+    .rec-card.sent .rc-date,
+    .rec-card.sent .p-id { color: #607d8b; }
+    .rec-card.sent .p-name { color: #37474f; }
+    .rec-card.sent .rc-loc { background: rgba(255,255,255,.6); }
+    .rec-card.sent .loc-op { color: #37474f; }
+    .rec-card.sent .loc-op.muted,
+    .rec-card.sent .muted { color: #78909c; }
+    .rec-card.sent .loc-sent { color: var(--green); }
+    .rec-card.sent .tag-dept { background: #cfd8dc; color: #37474f; }
+    .rec-card.sent .tag-type { background: #78909c; color: #fff; }
+
     /* ── Pagination ── */
     .pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; font-size: .88rem; }
     .pager-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -247,6 +281,7 @@
     .info-card.green  { border-left-color: var(--green-light); } .info-card.green  .ic-value { color: var(--green); }
     .info-card.red    { border-left-color: var(--red); }         .info-card.red    .ic-value { color: var(--red); }
     .info-card.orange { border-left-color: var(--orange); }      .info-card.orange .ic-value { color: var(--orange); }
+    .info-card.slate  { border-left-color: var(--slate); }       .info-card.slate  .ic-value { color: var(--slate); }
 
     /* ══════════════════════════════════════
        3-DOT ACTION DROPDOWN
@@ -599,10 +634,10 @@
     IT Facilities Dept.
   </div>
   <div class="nav-links">
-    <a class="nav-link active" href="index.html" target="_top">หน้าแรก</a>
-    <a class="nav-link" href="อุปกรณ์เสริม.html" target="_top">อุปกรณ์เสริม</a>
-    <a class="nav-link" href="หน้าร้าน.html" target="_top">เครื่องหน้าร้าน</a>
-    <a class="nav-link " href="dashboardหลักv2.html">แดชบอร์ด</a>
+        <a class="nav-link active" href="index.html" target="_top">หน้าแรก</a>
+    <a class="nav-link" href="accessories อุปกรณ์เสริม.html" target="_top">อุปกรณ์เสริม</a>
+    <a class="nav-link" href="store เครื่องหน้าร้าน.html" target="_top">เครื่องหน้าร้าน</a>
+    <a class="nav-link need-login" href="dashboard.html">แดชบอร์ด</a>
   </div>
 </nav>
 
@@ -661,13 +696,19 @@
       <div class="ic-sub">อยู่ระหว่างรอดำเนินการ</div>
       <div class="ic-hint">👆 คลิกดูรายชื่อ</div>
     </div>
+    <div class="info-card slate clickable" onclick="openStatList('sent')">
+      <div class="ic-label">ส่งเครื่องแล้ว</div>
+      <div class="ic-value" id="stat-sent">—</div>
+      <div class="ic-sub">ส่งเครื่องเรียบร้อย</div>
+      <div class="ic-hint">👆 คลิกดูรายชื่อ</div>
+    </div>
   </div>
 
   <div class="section-title">📋 รายการส่งเครื่องพนักงาน</div>
 
   <div class="data-toolbar">
     <button class="btn btn-outline">👥 ข้อมูลทั้งหมด</button>
-    <button class="btn btn-green" id="openModal">👤+ เพิ่มข้อมูล</button>
+    <button class="need-login btn btn-green" id="openModal">👤+ เพิ่มข้อมูล</button>
     <button class="btn btn-gray" id="resetSort">🔄 โหลดข้อมูลใหม่</button>
         <div class="search-box">
       <div class="search-wrap">
@@ -757,72 +798,13 @@
       <div class="detail-grid" id="dtGrid"></div>
     </div>
     <div class="detail-footer">
-      <button class="btn btn-outline" id="dtEdit">✏️ แก้ไข</button>
-      <button class="btn btn-blue" id="dtSend">📤 ส่งเครื่อง</button>
-      <button class="btn btn-red" id="dtDelete">🗑️ ลบ</button>
+      <button class="need-login btn btn-outline" id="dtEdit">✏️ แก้ไข</button>
+      <button class="need-login btn btn-blue" id="dtSend">📤 ส่งเครื่อง</button>
       <button class="btn btn-gray" id="dtClose">ปิด</button>
     </div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     🔐 PASSWORD MODAL
-══════════════════════════════════════════ -->
-<div class="confirm-overlay" id="passwordOverlay">
-  <div class="confirm-box" id="passwordBox">
-    <div class="confirm-header blue">🔐 ยืนยันตัวตนผู้ดูแลระบบ</div>
-    <div class="confirm-body">
-      <p style="margin-bottom:14px;color:var(--gray-text);font-size:0.88rem">
-        กรุณากรอกรหัสผ่านเพื่อดำเนินการลบข้อมูล
-      </p>
-      <div class="pw-wrap">
-        <input id="deletePassword" type="password" class="form-control" placeholder="กรอกรหัสผ่าน..." autocomplete="off"/>
-        <button class="pw-toggle" id="pwToggle" title="แสดง/ซ่อนรหัสผ่าน">👁️</button>
-      </div>
-      <div id="pwError" style="display:none;margin-top:10px">
-        <div style="color:var(--red);font-size:0.83rem;font-weight:600">❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่</div>
-        <div id="attemptBadge" class="attempt-badge"></div>
-      </div>
-    </div>
-    <div class="confirm-footer">
-      <button class="btn btn-blue" id="confirmPwBtn">✅ ยืนยัน</button>
-      <button class="btn btn-gray" id="cancelPwBtn">ยกเลิก</button>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     🗑️ CONFIRM DELETE MODAL
-══════════════════════════════════════════ -->
-<div class="confirm-overlay" id="confirmOverlay">
-  <div class="confirm-box">
-    <div class="confirm-header red">🗑️ ยืนยันการลบข้อมูล</div>
-    <div class="confirm-body">
-      คุณต้องการลบข้อมูลของ<br>
-      <span class="target-name" id="confirmName"></span><br>
-      ออกจากระบบ? <strong>การดำเนินการนี้ไม่สามารถย้อนกลับได้</strong>
-    </div>
-    <div class="confirm-footer">
-      <button class="btn btn-red" id="confirmDeleteBtn">🗑️ ยืนยันลบข้อมูล</button>
-      <button class="btn btn-gray" id="cancelDeleteBtn">ยกเลิก</button>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     🔒 LOCKED-OUT OVERLAY
-══════════════════════════════════════════ -->
-<div id="lockOverlay">
-  <div class="lock-box">
-    <div class="lock-header">🔒 ระบบถูกล็อค</div>
-    <div class="lock-body">
-      <div class="lock-icon">🚫</div>
-      <p>กรอกรหัสผ่านผิดเกิน 5 ครั้ง<br>ระบบจะปลดล็อคอัตโนมัติใน</p>
-      <div class="lock-countdown" id="lockCountdown">5:00</div>
-      <div class="lock-sub">นาที:วินาที</div>
-    </div>
-  </div>
-</div>
 
 <!-- ══════════════════════════════════════════
      ➕ ADD / EDIT RECORD MODAL (เพิ่มได้หลายคน)
@@ -941,10 +923,7 @@
       <div class="list-scroll">
         <table class="list-table">
           <thead>
-            <tr>
-              <th>#</th><th>ID / ชื่อ-สกุล</th><th>เบอร์เครื่อง</th>
-              <th>แผนก</th><th>ประเภท</th><th>สถานะ</th><th>ตู้ที่</th>
-            </tr>
+            <tr id="listHead"></tr>
           </thead>
           <tbody id="listBody"></tbody>
         </table>
@@ -955,12 +934,10 @@
     </div>
   </div>
 </div>
+<script src="auth.js"></script>
 <script>
   // ── Config ────────────────────────────────────────────────────────────────
-  const API_URL         = 'https://script.google.com/macros/s/AKfycbw0LghlOrtsfb885A-3AVjrCzWQXLYU4NIMmWv9I_JACN1DFXKcrVDkAjXOIhy_hfdlyA/exec';
-  const DELETE_PASSWORD = 'admin123';
-  const MAX_ATTEMPTS    = 5;
-  const LOCKOUT_MS      = 5 * 60 * 1000;
+  const API_URL         = 'https://script.google.com/macros/s/AKfycbyvJtYpji3eVewVl6ZyKHcJRYbRIIN4YxQIner_eWsclaaYDNQWtqmSdC-10CC8rqXmTA/exec';
 
   const PAGE_MIN = 5, PAGE_MAX = 30, PAGE_DEFAULT = 15;   // จำนวนรายการต่อหน้า (ต่ำสุด 5 · สูงสุด 30)
 
@@ -977,7 +954,6 @@
   let sortKey          = 'date';
   let sortDir          = 'desc';
   let searchTerm       = '';
-  let pendingDeleteIdx = null;
   let pendingSendIdx   = null;
   let editingIdx       = null;   // ← index ที่กำลัง edit
   let detailIdx        = null;   // ← index ที่เปิดดูรายละเอียด
@@ -987,10 +963,6 @@
     return (n >= PAGE_MIN && n <= PAGE_MAX && n % 5 === 0) ? n : PAGE_DEFAULT;
   })();
 
-  // ── Lockout state ─────────────────────────────────────────────────────────
-  let failCount   = parseInt(sessionStorage.getItem('pwFail') || '0');
-  let lockedUntil = parseInt(sessionStorage.getItem('pwLock') || '0');
-  let lockTimer   = null;
 
   // ══════════════════════════════════════════════════════════════════════════
   //  HELPERS
@@ -1007,6 +979,9 @@
     if (s === 'ส่งเครื่องแล้ว')          return `<span class="chip chip-blue">📤 ${t}</span>`;
     return `<span class="chip chip-blue">${t || '—'}</span>`;
   }
+
+  // เครื่องที่ส่งแล้ว (ตารางจะซ่อนเบอร์เครื่อง/ตู้ และแสดงแถวสีเข้ม)
+  function isSent(r) { return String(r.status || '').trim() === 'ส่งเครื่องแล้ว'; }
 
   function formatDate(dateStr) {
     if (!dateStr) return '—';
@@ -1041,7 +1016,7 @@
   function isBlank(v) { return !v || String(v).trim() === '' || v === '—'; }
 
   async function apiPost(body) {
-    const res  = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body) });
+    const res  = await Auth.fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body) });
     const json = await res.json();
     if (json.status !== 'ok') throw new Error(json.message || 'error');
     return json;
@@ -1053,6 +1028,7 @@
   // ══════════════════════════════════════════════════════════════════════════
   const DEPT_MAIN = [
     "iCare Operation",
+    "Double 7",
     "Human Resources Management",
     "Human Resources Development",
     "Talent Acquisition",
@@ -1291,14 +1267,11 @@
         <button class="dropdown-item" onclick="closeAllDropdowns(); openDetail(${origIdx})">
           <span class="di-icon di-blue">🔎</span> ดูรายละเอียด
         </button>
-        <button class="dropdown-item" onclick="closeAllDropdowns(); askSend(${origIdx})">
+        <button class="dropdown-item need-login" onclick="closeAllDropdowns(); askSend(${origIdx})">
           <span class="di-icon di-blue">📤</span> ส่งเครื่อง
         </button>
-        <button class="dropdown-item" onclick="closeAllDropdowns(); openEdit(${origIdx})">
+        <button class="dropdown-item need-login" onclick="closeAllDropdowns(); openEdit(${origIdx})">
           <span class="di-icon di-orange">✏️</span> แก้ไขข้อมูล
-        </button>
-        <button class="dropdown-item del" onclick="closeAllDropdowns(); askDelete(${origIdx})">
-          <span class="di-icon di-red">🗑️</span> ลบข้อมูล
         </button>
       </div>
     </div>`;
@@ -1330,19 +1303,24 @@
     return h;
   }
 
-  // ก้อน: ตู้ที่ + ผู้ดำเนินการ + (ถ้าส่งแล้ว) วันที่ส่ง
+  // ก้อน: เบอร์เครื่อง + ตู้ที่ + ผู้ดำเนินการ + (ถ้าส่งแล้ว) วันที่ส่ง
+  // ถ้าส่งเครื่องแล้ว จะไม่แสดงเบอร์เครื่อง / ตู้ที่ (ข้อมูลยังอยู่ในชีท และดูได้ในหน้ารายละเอียด)
   function locBlock(r) {
-    const cab = isBlank(r.cabinet) ? '' : String(r.cabinet).trim();
-    const mc = isBlank(r.machine) ? '' : String(r.machine).trim();
-    let h = '<div class="pills" style="margin-top:0">';
-    if (mc) h += `<span class="tag tag-mc">🖥️ เครื่อง ${escHtml(mc)}</span>`;
-    h += cab
-      ? `<span class="pill pill-cab${cab === 'อยู่นอกตู้' ? ' out' : ''}">🗄️ ${escHtml(cab)}</span>`
-      : `<span class="muted" style="font-size:.82rem">🗄️ ยังไม่ระบุตำแหน่ง</span>`;
-    h += '</div>';
+    let h = '';
+    if (!isSent(r)) {
+      const cab = isBlank(r.cabinet) ? '' : String(r.cabinet).trim();
+      const mc = isBlank(r.machine) ? '' : String(r.machine).trim();
+      h += '<div class="pills" style="margin-top:0">';
+      if (mc) h += `<span class="tag tag-mc">🖥️ เครื่อง ${escHtml(mc)}</span>`;
+      h += cab
+        ? `<span class="pill pill-cab${cab === 'อยู่นอกตู้' ? ' out' : ''}">🗄️ ${escHtml(cab)}</span>`
+        : `<span class="muted" style="font-size:.82rem">🗄️ ยังไม่ระบุตำแหน่ง</span>`;
+      h += '</div>';
+    }
+    const opCls = isSent(r) ? ' style="margin-top:0"' : '';
     h += hasOp(r)
-      ? `<div class="loc-op">👤 ${escHtml(r.operator)}</div>`
-      : `<div class="loc-op muted">👤 ยังไม่มีผู้ดำเนินการ</div>`;
+      ? `<div class="loc-op"${opCls}>👤 ${escHtml(r.operator)}</div>`
+      : `<div class="loc-op muted"${opCls}>👤 ยังไม่มีผู้ดำเนินการ</div>`;
     if (r.sentDate) {
       h += `<div class="loc-sent">📤 ส่งแล้ว ${formatDate(r.sentDate)}${isBlank(r.sender) ? '' : ' · โดย ' + escHtml(r.sender)}</div>`;
     }
@@ -1407,7 +1385,7 @@
       document.getElementById('tableBody').innerHTML = rows.map((r, i) => {
         const sc = k => sortKey === k ? 'sorted-col' : '';
         const up = rows.length > 3 && i >= rows.length - 2;      // แถวท้ายๆ เปิดเมนูขึ้นด้านบน
-        return `<tr class="row-click" onclick="openDetail(${r.origIdx})">
+        return `<tr class="row-click${isSent(r) ? ' row-sent' : ''}" onclick="openDetail(${r.origIdx})">
           <td class="td-no">${start + i + 1}</td>
           <td class="${sc('date')}">${dateCell(r.date)}</td>
           <td class="${sc('idName')}">${personBlock(r)}</td>
@@ -1419,7 +1397,7 @@
     } else {
       document.getElementById('cardGrid').innerHTML = rows.map(r => {
         const t = formatTime(r.date);
-        return `<div class="rec-card" data-i="${r.origIdx}">
+        return `<div class="rec-card${isSent(r) ? ' sent' : ''}" data-i="${r.origIdx}">
           <div class="rc-top">
             <span class="rc-date">🕐 รับเครื่อง ${formatDate(r.date)}${t ? ' ' + t + ' น.' : ''}</span>
             ${statusChip(r.status)}
@@ -1499,6 +1477,7 @@
     document.getElementById('stat-ready').textContent  = active.filter(r => r.status==='พร้อมใช้งาน').length;
     document.getElementById('stat-issue').textContent  = active.filter(r => r.status==='ขาดเมล์+WiFi').length;
     document.getElementById('stat-repair').textContent = active.filter(r => r.status==='อยู่ระหว่างรอดำเนินการ').length;
+    document.getElementById('stat-sent').textContent   = active.filter(isSent).length;
   }
 
   // ── Sort ──────────────────────────────────────────────────────────────────
@@ -1578,110 +1557,7 @@
   document.getElementById('detailOverlay').addEventListener('click', e => { if (e.target.id === 'detailOverlay') closeDetail(); });
   document.getElementById('dtEdit').addEventListener('click',   () => { const i = detailIdx; closeDetail(); if (i !== null) openEdit(i); });
   document.getElementById('dtSend').addEventListener('click',   () => { const i = detailIdx; closeDetail(); if (i !== null) askSend(i); });
-  document.getElementById('dtDelete').addEventListener('click', () => { const i = detailIdx; closeDetail(); if (i !== null) askDelete(i); });
 
-  // ══════════════════════════════════════════════════════════════════════════
-  //  LOCKOUT HELPERS
-  // ══════════════════════════════════════════════════════════════════════════
-  function isLockedOut() { return Date.now() < lockedUntil; }
-
-  function startLockDisplay() {
-    document.getElementById('lockOverlay').classList.add('active');
-    if (lockTimer) clearInterval(lockTimer);
-    lockTimer = setInterval(() => {
-      const rem = lockedUntil - Date.now();
-      if (rem <= 0) {
-        clearInterval(lockTimer);
-        failCount=0; lockedUntil=0;
-        sessionStorage.removeItem('pwFail'); sessionStorage.removeItem('pwLock');
-        document.getElementById('lockOverlay').classList.remove('active');
-        return;
-      }
-      const m = Math.floor(rem/60000), s = Math.floor((rem%60000)/1000);
-      document.getElementById('lockCountdown').textContent = `${m}:${String(s).padStart(2,'0')}`;
-    }, 500);
-  }
-
-  // ══════════════════════════════════════════════════════════════════════════
-  //  DELETE FLOW  (Password → Confirm → API)
-  // ══════════════════════════════════════════════════════════════════════════
-  function askDelete(origIdx) {
-    if (isLockedOut()) { startLockDisplay(); return; }
-    pendingDeleteIdx = origIdx;
-    const pwInput = document.getElementById('deletePassword');
-    pwInput.value=''; pwInput.type='password';
-    document.getElementById('pwToggle').textContent='👁️';
-    document.getElementById('pwError').style.display='none';
-    document.getElementById('passwordOverlay').classList.add('active');
-    setTimeout(() => pwInput.focus(), 120);
-  }
-
-  document.getElementById('pwToggle').addEventListener('click', () => {
-    const inp = document.getElementById('deletePassword');
-    const hidden = inp.type==='password';
-    inp.type = hidden ? 'text' : 'password';
-    document.getElementById('pwToggle').textContent = hidden ? '🙈' : '👁️';
-    inp.focus();
-  });
-
-  function validatePassword() {
-    if (isLockedOut()) { document.getElementById('passwordOverlay').classList.remove('active'); startLockDisplay(); return; }
-    const pw = document.getElementById('deletePassword').value;
-    if (pw === DELETE_PASSWORD) {
-      failCount=0; lockedUntil=0;
-      sessionStorage.removeItem('pwFail'); sessionStorage.removeItem('pwLock');
-      document.getElementById('passwordOverlay').classList.remove('active');
-      const r = tableData[pendingDeleteIdx];
-      document.getElementById('confirmName').textContent = `${r.idName||''} (${r.machine||''})`;
-      document.getElementById('confirmOverlay').classList.add('active');
-    } else {
-      failCount++;
-      sessionStorage.setItem('pwFail', failCount);
-      const rem = MAX_ATTEMPTS - failCount;
-      const box = document.getElementById('passwordBox');
-      box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
-      document.getElementById('deletePassword').value='';
-      document.getElementById('pwError').style.display='block';
-      const badge = document.getElementById('attemptBadge');
-      if (rem <= 0) {
-        lockedUntil = Date.now() + LOCKOUT_MS;
-        sessionStorage.setItem('pwLock', lockedUntil);
-        document.getElementById('passwordOverlay').classList.remove('active');
-        startLockDisplay();
-      } else {
-        badge.className = 'attempt-badge' + (rem<=2 ? ' danger' : '');
-        badge.textContent = `⚠️ เหลือโอกาสอีก ${rem} ครั้ง`;
-      }
-    }
-  }
-
-  document.getElementById('confirmPwBtn').addEventListener('click', validatePassword);
-  document.getElementById('deletePassword').addEventListener('keydown', e => { if(e.key==='Enter') validatePassword(); });
-  document.getElementById('cancelPwBtn').addEventListener('click', () => {
-    pendingDeleteIdx=null; document.getElementById('passwordOverlay').classList.remove('active');
-  });
-  document.getElementById('passwordOverlay').addEventListener('click', e => {
-    if (e.target===document.getElementById('passwordOverlay')) { pendingDeleteIdx=null; document.getElementById('passwordOverlay').classList.remove('active'); }
-  });
-
-  document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
-    if (pendingDeleteIdx===null) return;
-    const btn = document.getElementById('confirmDeleteBtn');
-    btn.disabled=true; btn.textContent='⏳ กำลังลบ...';
-    try {
-      await apiPost({ action:'delete', rowIndex: pendingDeleteIdx });
-      pendingDeleteIdx=null;
-      document.getElementById('confirmOverlay').classList.remove('active');
-      await loadFromSheets();
-    } catch(err) { showAlert('ลบไม่สำเร็จ', err.message); }
-    finally { btn.disabled=false; btn.innerHTML='🗑️ ยืนยันลบข้อมูล'; }
-  });
-  document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
-    pendingDeleteIdx=null; document.getElementById('confirmOverlay').classList.remove('active');
-  });
-  document.getElementById('confirmOverlay').addEventListener('click', e => {
-    if (e.target===document.getElementById('confirmOverlay')) { pendingDeleteIdx=null; document.getElementById('confirmOverlay').classList.remove('active'); }
-  });
 
   // ══════════════════════════════════════════════════════════════════════════
   //  SEND MACHINE FLOW
@@ -1962,20 +1838,40 @@
     total:  { title: '💻 เครื่องทั้งหมด',       match: r => true },
     ready:  { title: '✅ พร้อมใช้งาน',          match: r => r.status === 'พร้อมใช้งาน' },
     issue:  { title: '⚠️ ขาดเมล์ / WiFi',        match: r => r.status === 'ขาดเมล์+WiFi' },
-    repair: { title: '🔧 รอดำเนินการ',          match: r => r.status === 'อยู่ระหว่างรอดำเนินการ' || r.status === 'ซ่อม' }
+    repair: { title: '🔧 รอดำเนินการ',          match: r => r.status === 'อยู่ระหว่างรอดำเนินการ' || r.status === 'ซ่อม' },
+    sent:   { title: '📤 ส่งเครื่องแล้ว',        match: r => isSent(r), sent: true }
   };
 
   function openStatList(key) {
     const g = STAT_GROUPS[key];
     if (!g) return;
-    const rows = tableData.filter(r => !r.deleted).filter(g.match);
+    let rows = tableData.filter(r => !r.deleted).filter(g.match);
+    if (g.sent) {   // รายการส่งแล้ว: เรียงจากส่งล่าสุดก่อน
+      rows = [...rows].sort((a, b) => (new Date(b.sentDate).getTime() || 0) - (new Date(a.sentDate).getTime() || 0));
+    }
 
     document.getElementById('listTitle').textContent = g.title;
     document.getElementById('listCount').textContent = rows.length;
 
+    // หัวตาราง: หมวด "ส่งเครื่องแล้ว" ไม่แสดงเบอร์เครื่อง/ตู้ แต่แสดงวันที่ส่ง + ผู้ส่ง + ผู้ดำเนินการ
+    const heads = g.sent
+      ? ['#', 'ID / ชื่อ-สกุล', 'แผนก', 'ประเภท', 'วันที่ส่ง', 'ผู้ส่ง', 'ผู้ดำเนินการ']
+      : ['#', 'ID / ชื่อ-สกุล', 'เบอร์เครื่อง', 'แผนก', 'ประเภท', 'สถานะ', 'ตู้ที่'];
+    document.getElementById('listHead').innerHTML = heads.map(h => `<th>${h}</th>`).join('');
+
     document.getElementById('listBody').innerHTML = rows.length === 0
       ? `<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📭</div><p>ไม่มีเครื่องในหมวดนี้</p></div></td></tr>`
-      : rows.map((r, i) => `<tr>
+      : rows.map((r, i) => g.sent
+        ? `<tr>
+          <td>${i + 1}</td>
+          <td>${escHtml(r.idName) || '—'}</td>
+          <td>${escHtml(r.dept) || '—'}</td>
+          <td>${escHtml(r.type) || '—'}</td>
+          <td>${r.sentDate ? formatDate(r.sentDate) : '—'}</td>
+          <td>${isBlank(r.sender) ? '—' : escHtml(r.sender)}</td>
+          <td>${hasOp(r) ? escHtml(r.operator) : '—'}</td>
+        </tr>`
+        : `<tr>
           <td>${i + 1}</td>
           <td>${escHtml(r.idName) || '—'}</td>
           <td>${escHtml(r.machine) || '—'}</td>
@@ -2211,8 +2107,6 @@
   document.getElementById('doneCloseBtn').addEventListener('click', closeDone);
   document.getElementById('doneOverlay').addEventListener('click', e => { if (e.target.id === 'doneOverlay') closeDone(); });
 
-  // ── Check lockout on load ─────────────────────────────────────────────────
-  if (isLockedOut()) startLockDisplay();
 
   // ── Init ──────────────────────────────────────────────────────────────────
   document.getElementById('pageSizeSel').value = String(pageSize);
