@@ -1,7 +1,7 @@
 // ══ ระบบล็อกอิน IT Facilities — วางไฟล์นี้ไว้โฟลเดอร์เดียวกับหน้าเว็บ ══
 // ถ้า Deploy Apps Script แล้วได้ URL ใหม่ ต้องแก้ที่นี่ด้วย
 const Auth = (() => {
-  const URL_ = 'https://script.google.com/macros/s/AKfycbwwQjOMhglAY5SAxmlTWxIh0f93Md_-EtA_TdK8OPjYoJHCLLxwtHHMxAsVtYv-sCNZMA/exec';
+  const URL_ = 'https://script.google.com/macros/s/AKfycbyvJtYpji3eVewVl6ZyKHcJRYbRIIN4YxQIner_eWsclaaYDNQWtqmSdC-10CC8rqXmTA/exec';
   const KEY = 'itf_token';
   const isPrivate = () => document.body.hasAttribute('data-private');
   const $ = id => document.getElementById(id);
